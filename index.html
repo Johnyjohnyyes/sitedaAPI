@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌌 APIverse - Portal das APIs Mágicas</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .secao {
+      background: white;
+      margin: 20px 0;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .secao:hover {
+      transform: translateY(-5px);
+    }
+
+    .secao h2 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    button {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    input, select {
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      margin: 5px;
+      width: 220px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .form-container {
+      margin: 15px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border-left: 5px solid #667eea;
+      min-height: 100px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 10px 0;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 4px solid #667eea;
+    }
+
+    .pokemon-card {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .pokemon-card .info h3,
+    .ranger-card .info h3 {
+      color: white !important;
+      font-size: 1.4em;
+    }
+
+    .pokemon-card .info p,
+    .ranger-card .info p {
+      color: rgba(255,255,255,0.95);
+      font-weight: 500;
+    }
+
+    .ranger-card {
+      background: linear-gradient(135deg, #ff0000, #cc0000);
+      border: 4px solid #fff;
+      box-shadow: 0 8px 25px rgba(255,0,0,0.4);
+    }
+
+    .info {
+      flex: 1;
+    }
+
+    .info h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 1.4em;
+    }
+
+    .info p {
+      color: #666;
+      margin: 5px 0;
+      font-size: 1em;
+    }
+
+    .loading {
+      text-align: center;
+      color: #667eea;
+      font-size: 20px;
+      padding: 40px;
+    }
+
+    .erro {
+      color: #e74c3c;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .card, .pokemon-card, .ranger-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      input, select {
+        width: 100%;
+      }
+      
+      .form-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌌 APIverse - Portal das APIs Mágicas</h1>
+
+    <!-- SEÇÃO 1: Usuário -->
+    <div class="secao">
+      <h2>👤 Crie Sua Conta Personalizada</h2>
+      <div class="form-container">
+        <input type="text" id="nomeUsuario" placeholder="Seu nome completo">
+        <select id="generoUsuario">
+          <option value="female">👩 Feminino</option>
+          <option value="male">👨 Masculino</option>
+        </select>
+        <button onclick="criarMeuUsuario()">✨ Criar Conta</button>
+        <button onclick="gerarUsuarioAleatorio()">🎲 Aleatório</button>
+      </div>
+      <div id="usuario-resultado" class="resultado">Clique em um botão para começar!</div>
+    </div>
+
+    <!-- SEÇÃO 2: Pokémon -->
+    <div class="secao">
+      <h2>🎮 Buscador de Pokémon</h2>
+      <div class="form-container">
+        <input type="text" id="nomePokemon" placeholder="pikachu, charmander...">
+        <button onclick="buscarPokemonEspecifico()">🔍 Buscar</button>
+        <button onclick="buscarPokemon()">🎲 Aleatório</button>
+      </div>
+      <div id="pokemon-resultado" class="resultado">Clique em um botão para começar!</div>
+    </div>
+
+    <!-- SEÇÃO 3: Power Rangers -->
+    <div class="secao">
+      <h2>⚡ Power Rangers Database</h2>
+      <div class="form-container">
+        <input type="text" id="nomeRanger" placeholder="tommy, jason, kimberly...">
+        <button onclick="buscarRangerEspecifico()">🔍 Buscar</button>
+        <button onclick="buscarRangerAleatorio()">⚡ Aleatório</button>
+      </div>
+      <div id="ranger-resultado" class="resultado">Clique em um botão para começar!</div>
+    </div>
+  </div>
+
+  <script>
+    // BANCO DE DADOS POWER RANGERS
+    const powerRangersDB = [
+      { nome: "Tommy Oliver", cor: "🟢 Verde", serie: "Mighty Morphin", ator: "Jason David Frank", imagem: "https://randomuser.me/api/portraits/men/32.jpg", poder: "Dragon Dagger", grito: "Draco Guerreiro!" },
+      { nome: "Jason Lee Scott", cor: "🔴 Vermelho", serie: "Mighty Morphin", ator: "Austin St. John", imagem: "https://randomuser.me/api/portraits/men/45.jpg", poder: "Tyranno Staff", grito: "Tiranossauro!" },
+      { nome: "Kimberly Hart", cor: "🌸 Rosa", serie: "Mighty Morphin", ator: "Amy Jo Johnson", imagem: "https://randomuser.me/api/portraits/women/24.jpg", poder: "Pterodactyl Bow", grito: "Pterodáctilo!" },
+      { nome: "Billy Cranston", cor: "🔵 Azul", serie: "Mighty Morphin", ator: "David Yost", imagem: "https://randomuser.me/api/portraits/men/28.jpg", poder: "Tricera Shield", grito: "Tricerátops!" },
+      { nome: "Trini Kwan", cor: "🟡 Amarelo", serie: "Mighty Morphin", ator: "Thuy Trang", imagem: "https://randomuser.me/api/portraits/women/35.jpg", poder: "Sabertooth Tiger Blade", grito: "Tigre Dente de Sabre!" },
+      { nome: "Zack Taylor", cor: "⚫ Preto", serie: "Mighty Morphin", ator: "Walter Jones", imagem: "https://randomuser.me/api/portraits/men/67.jpg", poder: "Mastodon Hammer", grito: "Mamute!" },
+      { nome: "Katherine Hillard", cor: "🌸 Rosa", serie: "Zeo", ator: "Catherine Sutherland", imagem: "https://randomuser.me/api/portraits/women/18.jpg", poder: "Zeo Power", grito: "Zeo!" },
+      { nome: "Andros", cor: "🔴 Vermelho", serie: "In Space", ator: "Christopher Khayman Lee", imagem: "https://randomuser.me/api/portraits/men/12.jpg", poder: "Astro Blaster", grito: "Astro Megazord!" },
+      { nome: "T.J. Johnson", cor: "🔵 Azul", serie: "Turbo", ator: "Blake MacHugh", imagem: "https://randomuser.me/api/portraits/men/89.jpg", poder: "Turbo Blade", grito: "Turbo!" }
+    ];
+
+    // SEÇÃO 1: USUÁRIO PERSONALIZADO
+    function criarMeuUsuario() {
+      const nome = document.getElementById('nomeUsuario').value.trim();
+      const genero = document.getElementById('generoUsuario').value;
+      
+      if (!nome) {
+        document.getElementById('usuario-resultado').innerHTML = '<p class="erro">⚠️ Digite seu nome!</p>';
+        return;
+      }
+
+      const resultado = document.getElementById('usuario-resultado');
+      resultado.innerHTML = '<div class="loading">🔄 Criando sua conta...</div>';
+
+      fetch(`https://randomuser.me/api/?gender=${genero}&inc=name,email,phone,location,dob,picture`)
+        .then(res => res.json())
+        .then(data => {
+          const usuario = data.results[0];
+          usuario.name.first = nome.split(' ')[0];
+          usuario.name.last = nome.split(' ').slice(1).join(' ') || 'Heroi';
+
+          resultado.innerHTML = `
+            <div class="card">
+              <img src="${usuario.picture.large}" alt="${usuario.name.first}">
+              <div class="info">
+                <h3>🎉 ${usuario.name.first} ${usuario.name.last}</h3>
+                <p><strong>📧</strong> ${usuario.email}</p>
+                <p><strong>📱</strong> ${usuario.phone}</p>
+                <p><strong>📍</strong> ${usuario.location.city}</p>
+                <p><strong>🎂</strong> ${usuario.dob.age} anos</p>
+              </div>
+            </div>
+          `;
+        })
+        .catch(() => {
+          resultado.innerHTML = '<p class="erro">❌ Erro na API!</p>';
+        });
+    }
+
+    function gerarUsuarioAleatorio() {
+      const resultado = document.getElementById('usuario-resultado');
+      resultado.innerHTML = '<div class="loading">🎲 Gerando...</div>';
+
+      fetch('https://randomuser.me/api/')
+        .then(res => res.json())
+        .then(data => {
+          const usuario = data.results[0];
+          resultado.innerHTML = `
+            <div class="card">
+              <img src="${usuario.picture.large}" alt="${usuario.name.first}">
+              <div class="info">
+                <h3>👋 ${usuario.name.first} ${usuario.name.last}</h3>
+                <p><strong>📧</strong> ${usuario.email}</p>
+                <p><strong>📱</strong> ${usuario.phone}</p>
+                <p><strong>📍</strong> ${usuario.location.city}</p>
+                <p><strong>🎂</strong> ${usuario.dob.age} anos</p>
+              </div>
+            </div>
+          `;
+        })
+        .catch(() => {
+          resultado.innerHTML = '<p class="erro">❌ Erro na API!</p>';
+        });
+    }
+
+    // SEÇÃO 2: POKÉMON
+    function buscarPokemonEspecifico() {
+      const nome = document.getElementById('nomePokemon').value.trim().toLowerCase();
+      if (!nome) return alert('Digite um Pokémon!');
+
+      const resultado = document.getElementById('pokemon-resultado');
+      resultado.innerHTML = `<div class="loading">🔍 Buscando ${nome}...</div>`;
+
+      fetch(`https://pokeapi.co/api/v2/pokemon/${nome}`)
+        .then(res => {
+          if (!res.ok) throw new Error();
+          return res.json();
+        })
+        .then(data => {
+          resultado.innerHTML = `
+            <div class="pokemon-card">
+              <img src="${data.sprites.front_default}" alt="${data.name}">
+              <div class="info">
+                <h3>#${data.id} ${data.name.toUpperCase()}</h3>
+                <p><strong>📏</strong> ${data.height/10}m</p>
+                <p><strong>⚖️</strong> ${data.weight/10}kg</p>
+                <p><strong>🧬</strong> ${data.types.map(t=>t.type.name).join(', ')}</p>
+              </div>
+            </div>
+          `;
+        })
+        .catch(() => {
+          resultado.innerHTML = '<p class="erro">❌ Pokémon não encontrado!<br>Dica: pikachu, charmander</p>';
+        });
+    }
+
+    function buscarPokemon() {
+      const resultado = document.getElementById('pokemon-resultado');
+      resultado.innerHTML = '<div class="loading">🎲 Pokémon aleatório...</div>';
+
+      const id = Math.floor(Math.random() * 151) + 1;
+      fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
+        .then(res => res.json())
+        .then(data => {
+          resultado.innerHTML = `
+            <div class="pokemon-card">
+              <img src="${data.sprites.front_default}" alt="${data.name}">
+              <div class="info">
+                <h3>#${data.id} ${data.name.toUpperCase()}</h3>
+                <p><strong>📏</strong> ${data.height/10}m</p>
+                <p><strong>⚖️</strong> ${data.weight/10}kg</p>
+                <p><strong>🧬</strong> ${data.types.map(t=>t.type.name).join(', ')}</p>
+              </div>
+            </div>
+          `;
+        })
+        .catch(() => {
+          resultado.innerHTML = '<p class="erro">❌ Erro!</p>';
+        });
+    }
+
+    // SEÇÃO 3: POWER RANGERS
+    function buscarRangerEspecifico() {
+      const busca = document.getElementById('nomeRanger').value.trim().toLowerCase();
+      if (!busca) return alert('Digite um Ranger!');
+
+      const resultado = document.getElementById('ranger-resultado');
+      resultado.innerHTML = `<div class="loading">⚡ Buscando ${busca}...</div>`;
+
+      const ranger = powerRangersDB.find(r => 
+        r.nome.toLowerCase().includes(busca) || 
+        r.cor.toLowerCase().includes(busca)
+      );
+
+      if (ranger) {
+        resultado.innerHTML = `
+          <div class="ranger-card">
+            <img src="${ranger.imagem}" alt="${ranger.nome}">
+            <div class="info">
+              <h3>${ranger.nome}</h3>
+              <p><strong>${ranger.cor}</strong></p>
+              <p><strong>📺</strong> ${ranger.serie}</p>
+              <p><strong>👨‍🎤</strong> ${ranger.ator}</p>
+              <p><strong>🗡️</strong> ${ranger.poder}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        resultado.innerHTML = '<p class="erro">❌ Ranger não encontrado!<br>Dica: tommy, jason, kimberly, vermelho</p>';
+      }
+    }
+
+    function buscarRangerAleatorio() {
+      const resultado = document.getElementById('ranger-resultado');
+      resultado.innerHTML = '<div class="loading">⚡ Ranger aleatório...</div>';
+
+      const ranger = powerRangersDB[Math.floor(Math.random() * powerRangersDB.length)];
+      resultado.innerHTML = `
+        <div class="ranger-card">
+          <img src="${ranger.imagem}" alt="${ranger.nome}">
+          <div class="info">
+            <h3>${ranger.nome}</h3>
+            <p><strong>${ranger.cor}</strong></p>
+            <p><strong>📺</strong> ${ranger.serie}</p>
+            <p><strong>👨‍🎤</strong> ${ranger.ator}</p>
+            <p><strong>🗡️</strong> ${ranger.poder}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // CARREGA EXEMPLO AO ABRIR
+    window.onload = function() {
+      gerarUsuarioAleatorio();
+      buscarPokemon();
+      buscarRangerAleatorio();
+    };
+  </script>
+</body>
+</html>
